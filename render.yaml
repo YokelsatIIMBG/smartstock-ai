@@ -1,0 +1,18 @@
+# Render Blueprint: deploys SmartStock AI (prototype, SIMULATED data) as one public web service.
+# Free plan: the service sleeps after ~15 idle minutes and its disk is temporary, so the simulated
+# dataset is regenerated from the seed whenever the service restarts or redeploys.
+services:
+  - type: web
+    name: smartstock-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: SMARTSTOCK_STORE_LABEL
+        value: JSON file (shared public demo, resets on restart)
